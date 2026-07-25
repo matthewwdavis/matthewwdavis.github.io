@@ -278,8 +278,8 @@ async function loadRecentPublications() {
           <a href="${safeUrl}" target="_blank" rel="noopener noreferrer">${safeTitle}</a>
           ${metaLine}
           <div class="publication-badges">
-            ${statsLine}
             ${badge}
+            ${statsLine}
           </div>
         </li>
       `;
