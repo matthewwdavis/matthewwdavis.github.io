@@ -30,7 +30,7 @@ jobs:
           python -m pip install scholarly requests beautifulsoup4
 
       - name: Fetch latest publications
-        timeout-minutes: 5
+        timeout-minutes: 15
         run: python scripts/fetch_scholar_publications.py
 
       - name: Commit updated publication data
