@@ -1,7 +1,7 @@
 {
   "source": "Google Scholar",
   "profile": "https://scholar.google.com/citations?user=NVSRY8kAAAAJ&hl=en",
-  "updated_at": "2026-07-25T19:10:28Z",
+  "updated_at": "2026-07-25T19:35:27Z",
   "publications": [
     {
       "title": "Genome degradation in plant tissue culture",
@@ -11,8 +11,7 @@
       "month": "April",
       "year": "2026",
       "citations": 4,
-      "altmetric_score": "",
-      "altmetric_url": ""
+      "doi": "10.1073/pnas.2530182123"
     },
     {
       "title": "Ancient structural variants control sex-specific flowering time morphs in walnuts and hickories",
@@ -22,8 +21,7 @@
       "month": "January",
       "year": "2025",
       "citations": 28,
-      "altmetric_score": "",
-      "altmetric_url": ""
+      "doi": "10.1126/science.ado5578"
     },
     {
       "title": "In a nutshell: pistachio genome and kernel development",
@@ -33,8 +31,7 @@
       "month": "March",
       "year": "2025",
       "citations": 13,
-      "altmetric_score": "",
-      "altmetric_url": ""
+      "doi": "10.1111/nph.70060"
     },
     {
       "title": "A chromosome-level genome assembly of the varied leaved jewelflower, Streptanthus diversifolius, reveals a recent whole genome duplication",
@@ -44,8 +41,7 @@
       "month": "",
       "year": "2025",
       "citations": 1,
-      "altmetric_score": "",
-      "altmetric_url": ""
+      "doi": "10.1093/g3journal/jkaf022/8084718"
     },
     {
       "title": "Delineating Mutation Bias and Selection during Plant Development",
@@ -55,8 +51,7 @@
       "month": "",
       "year": "2025",
       "citations": 0,
-      "altmetric_score": "",
-      "altmetric_url": ""
+      "doi": "10.1101/2025.11.01.686053.abstract"
     }
   ]
 }

@@ -4,7 +4,6 @@ Requires Python 3.10+ (recommended: 3.11). Run with `python3.11`.
 """
 
 import json
-import os
 import re
 import time
 from datetime import datetime, timezone
@@ -21,7 +20,6 @@ MAX_PUBLICATIONS = 5
 MAX_FETCH_ATTEMPTS = 3
 RETRY_DELAY_SECONDS = 10
 REQUEST_TIMEOUT_SECONDS = 30
-ALTMETRIC_API_KEY = os.environ.get("ALTMETRIC_API_KEY", "")
 DOI_PATTERN = re.compile(r"10\.\d{4,9}/[-._;()/:A-Z0-9]+", re.IGNORECASE)
 MONTH_NAMES = {
     1: "January",
@@ -95,27 +93,6 @@ def get_month_from_crossref(doi: str) -> str:
     return ""
 
 
-def get_altmetric_data(doi: str) -> tuple[str, str]:
-    if not doi or not ALTMETRIC_API_KEY:
-        return "", ""
-
-    try:
-        response = requests.get(
-            f"https://api.altmetric.com/v1/doi/{quote(doi, safe='')}",
-            params={"key": ALTMETRIC_API_KEY},
-            timeout=15,
-        )
-        if response.status_code == 404:
-            return "", ""
-        response.raise_for_status()
-        payload = response.json()
-        score = payload.get("score")
-        details_url = payload.get("details_url", "")
-        return (str(round(score)) if score is not None else "", details_url)
-    except Exception:
-        return "", ""
-
-
 def fetch_publications() -> list[dict[str, str]]:
     scholarly.set_timeout(REQUEST_TIMEOUT_SECONDS)
     scholarly.set_retries(2)
@@ -147,7 +124,6 @@ def fetch_publications() -> list[dict[str, str]]:
             month = get_month_from_crossref(doi)
 
         citations = filled_pub.get("num_citations", 0)
-        altmetric_score, altmetric_url = get_altmetric_data(doi)
 
         author_pub_id = filled_pub.get("author_pub_id", "")
         if author_pub_id:
@@ -169,8 +145,7 @@ def fetch_publications() -> list[dict[str, str]]:
                 "month": month,
                 "year": year,
                 "citations": citations,
-                "altmetric_score": altmetric_score,
-                "altmetric_url": altmetric_url,
+                "doi": doi,
             }
         )
 
