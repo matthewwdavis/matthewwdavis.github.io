@@ -266,25 +266,28 @@ async function loadRecentPublications() {
       const citationsText = Number.isFinite(citations) && citations > 0
         ? `${citations} citation${citations === 1 ? '' : 's'}`
         : '';
+      const statsLine = citationsText ? `<span class="publication-stats">${citationsText}</span>` : '';
 
-      const altmetricScore = publication.altmetric_score;
-      const altmetricText = altmetricScore
-        ? (publication.altmetric_url
-            ? `<a href="${publication.altmetric_url}" target="_blank" rel="noopener noreferrer">Altmetric score: ${altmetricScore}</a>`
-            : `Altmetric score: ${altmetricScore}`)
+      const doi = publication.doi ? String(publication.doi).replace(/"/g, '&quot;') : '';
+      const badge = doi
+        ? `<div class="altmetric-embed" data-badge-popover="right" data-badge-type="donut" data-hide-no-mentions="true" data-doi="${doi}"></div>`
         : '';
-
-      const stats = [citationsText, altmetricText].filter(Boolean).join(' &middot; ');
-      const statsLine = stats ? `<span class="publication-stats">${stats}</span>` : '';
 
       return `
         <li>
           <a href="${safeUrl}" target="_blank" rel="noopener noreferrer">${safeTitle}</a>
           ${metaLine}
-          ${statsLine}
+          <div class="publication-badges">
+            ${statsLine}
+            ${badge}
+          </div>
         </li>
       `;
     }).join('');
+
+    if (typeof window._altmetric_embed_init === 'function') {
+      window._altmetric_embed_init(publicationList);
+    }
   } catch (error) {
     publicationList.innerHTML = `
       <li>

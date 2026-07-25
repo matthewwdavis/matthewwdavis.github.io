@@ -31,8 +31,6 @@ jobs:
 
       - name: Fetch latest publications
         timeout-minutes: 15
-        env:
-          ALTMETRIC_API_KEY: ${{ secrets.ALTMETRIC_API_KEY }}
         run: python scripts/fetch_scholar_publications.py
 
       - name: Commit updated publication data
