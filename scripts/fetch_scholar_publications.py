@@ -19,6 +19,7 @@ PROFILE_URL = f"https://scholar.google.com/citations?user={SCHOLAR_ID}&hl=en"
 MAX_PUBLICATIONS = 5
 MAX_FETCH_ATTEMPTS = 3
 RETRY_DELAY_SECONDS = 10
+REQUEST_TIMEOUT_SECONDS = 30
 DOI_PATTERN = re.compile(r"10\.\d{4,9}/[-._;()/:A-Z0-9]+", re.IGNORECASE)
 MONTH_NAMES = {
     1: "January",
@@ -93,6 +94,9 @@ def get_month_from_crossref(doi: str) -> str:
 
 
 def fetch_publications() -> list[dict[str, str]]:
+    scholarly.set_timeout(REQUEST_TIMEOUT_SECONDS)
+    scholarly.set_retries(2)
+
     author = scholarly.search_author_id(SCHOLAR_ID)
     author = scholarly.fill(author, sections=["publications"])
 
@@ -159,7 +163,8 @@ def fetch_publications_with_retries() -> list[dict[str, str]]:
                 break
             print(
                 f"Fetch attempt {attempt}/{MAX_FETCH_ATTEMPTS} failed: {error}. "
-                f"Retrying in {RETRY_DELAY_SECONDS}s..."
+                f"Retrying in {RETRY_DELAY_SECONDS}s...",
+                flush=True,
             )
             time.sleep(RETRY_DELAY_SECONDS)
 
