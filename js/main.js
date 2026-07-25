@@ -262,10 +262,26 @@ async function loadRecentPublications() {
       const meta = [authors, venueDate].filter(Boolean).join(' | ');
       const metaLine = meta ? `<span class="publication-meta">${meta}</span>` : '';
 
+      const citations = Number.parseInt(publication.citations, 10);
+      const citationsText = Number.isFinite(citations) && citations > 0
+        ? `${citations} citation${citations === 1 ? '' : 's'}`
+        : '';
+
+      const altmetricScore = publication.altmetric_score;
+      const altmetricText = altmetricScore
+        ? (publication.altmetric_url
+            ? `<a href="${publication.altmetric_url}" target="_blank" rel="noopener noreferrer">Altmetric score: ${altmetricScore}</a>`
+            : `Altmetric score: ${altmetricScore}`)
+        : '';
+
+      const stats = [citationsText, altmetricText].filter(Boolean).join(' &middot; ');
+      const statsLine = stats ? `<span class="publication-stats">${stats}</span>` : '';
+
       return `
         <li>
           <a href="${safeUrl}" target="_blank" rel="noopener noreferrer">${safeTitle}</a>
           ${metaLine}
+          ${statsLine}
         </li>
       `;
     }).join('');
