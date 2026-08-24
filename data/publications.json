@@ -1,7 +1,7 @@
 {
   "source": "Google Scholar",
   "profile": "https://scholar.google.com/citations?user=NVSRY8kAAAAJ&hl=en",
-  "updated_at": "2026-07-25T19:35:27Z",
+  "updated_at": "2026-08-24T12:39:56Z",
   "publications": [
     {
       "title": "Genome degradation in plant tissue culture",
@@ -10,7 +10,7 @@
       "venue": "Proceedings of the National Academy of Sciences",
       "month": "April",
       "year": "2026",
-      "citations": 4,
+      "citations": 5,
       "doi": "10.1073/pnas.2530182123"
     },
     {
@@ -20,7 +20,7 @@
       "venue": "Science",
       "month": "January",
       "year": "2025",
-      "citations": 28,
+      "citations": 32,
       "doi": "10.1126/science.ado5578"
     },
     {
@@ -30,7 +30,7 @@
       "venue": "New Phytologist",
       "month": "March",
       "year": "2025",
-      "citations": 13,
+      "citations": 16,
       "doi": "10.1111/nph.70060"
     },
     {
@@ -41,7 +41,7 @@
       "month": "",
       "year": "2025",
       "citations": 1,
-      "doi": "10.1093/g3journal/jkaf022/8084718"
+      "doi": ""
     },
     {
       "title": "Delineating Mutation Bias and Selection during Plant Development",
